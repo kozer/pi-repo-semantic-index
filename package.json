@@ -1,0 +1,37 @@
+{
+	"name": "repo-semantic-index",
+	"version": "0.1.0",
+	"type": "module",
+	"description": "Durable, project-scoped semantic summary index for pi — hash-bound file and folder summaries that go stale when content changes, so the agent can orient before broad or unfamiliar work without re-deriving what each file does.",
+	"license": "MIT",
+	"author": "kozer",
+	"keywords": [
+		"pi",
+		"pi-package",
+		"pi-extension",
+		"semantic-index",
+		"repo-summary",
+		"context"
+	],
+	"pi": {
+		"extensions": [
+			"./repo-semantic-index.ts"
+		]
+	},
+	"exports": {
+		".": "./repo-semantic-index.ts"
+	},
+	"files": [
+		"repo-semantic-index.ts",
+		"repo-semantic-index.node-shims.d.ts",
+		"README.md"
+	],
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": "*"
+	},
+	"private": true,
+	"scripts": {
+		"test": "node --test repo-semantic-index.test.ts",
+		"typecheck": "tsc --noEmit"
+	}
+}

@@ -1,0 +1,72 @@
+{
+  "feature": "repo-semantic-index",
+  "status": "confirmed",
+  "pattern": "Personal Pi extension with a deterministic project-local index and model-authored semantic summary records; reuse existing Pi tools and standard Node APIs without adding a search dependency.",
+  "observed": [
+    {
+      "path": "Pi extension API",
+      "role": "extension surface",
+      "evidence": "Extensions register tools, commands, and lifecycle handlers through a narrow ExtensionAPI and export a default factory."
+    },
+    {
+      "path": "pi-lens, Cymbal, pi-zvec-grep",
+      "role": "existing navigation and search",
+      "evidence": "Provide structural navigation and semantic search, but no durable per-file/folder semantic summary bound to content."
+    }
+  ],
+  "proposed": [
+    {
+      "path": "repo-semantic-index.ts",
+      "role": "repo-summary extension",
+      "reason": "Owns project scanning, content-hash freshness, compact context retrieval, and model-authored summary persistence through Pi tools."
+    },
+    {
+      "path": "repo-semantic-index.test.ts",
+      "role": "extension regression tests",
+      "reason": "Tests deterministic indexing, stale detection, folder aggregation, safe persistence, and tool-facing output without requiring a live model."
+    },
+    {
+      "path": "repo-semantic-index.node-shims.d.ts",
+      "role": "minimal node: type surface",
+      "reason": "Keeps the extension free of a @types/node dependency while still type-checking its node:crypto and node:fs usage."
+    },
+    {
+      "path": ".pi/repo-summary/index.json",
+      "role": "project-local runtime state",
+      "reason": "Stores structural records, content hashes, semantic file summaries, and folder reflections outside the source tree."
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "repo-semantic-index.ts",
+      "to": "Pi ExtensionAPI",
+      "reason": "Registers agent-facing summary/context tools and a session-start guidance hook."
+    },
+    {
+      "from": "repo-semantic-index.ts",
+      "to": "project filesystem and Git metadata",
+      "reason": "Discovers source files, computes content hashes, and limits indexing to the current project."
+    },
+    {
+      "from": "repo-semantic-index.ts",
+      "to": ".pi/repo-summary/index.json",
+      "reason": "Reads and atomically writes durable summary state while preserving summaries whose content hash is unchanged."
+    }
+  ],
+  "seams": {
+    "public": [
+      "repo_summary tool: refresh structure and retrieve stale or task-relevant file/folder summaries",
+      "repo_summary_save tool: persist a model-authored summary only with the current content hash",
+      "session_start guidance directing broad tasks through repo_summary"
+    ],
+    "test": [
+      "pure scan/hash/index merge functions",
+      "registered tool handlers with a temporary project and fake ExtensionAPI"
+    ]
+  },
+  "confirmation": {
+    "status": "confirmed",
+    "confirmedBy": "user",
+    "confirmedAt": "2026-09-10"
+  }
+}

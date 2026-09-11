@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Repository structure — repo-semantic-index</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        color: #172033;
+      }
+      body {
+        margin: 0;
+        background: #f5f5f4;
+      }
+      main {
+        max-width: 1180px;
+        margin: auto;
+        padding: 2.5rem 1.25rem;
+      }
+      h1 {
+        margin: 0 0 0.25rem;
+      }
+      h2 {
+        margin-top: 2rem;
+      }
+      header,
+      .panel,
+      .change-card,
+      .context-card {
+        background: white;
+        border: 1px solid #d6d3d1;
+        border-radius: 14px;
+        padding: 1.2rem;
+        box-shadow: 0 4px 18px #0000000c;
+      }
+      .change-panel {
+        border-color: #93c5fd;
+      }
+      .change-card {
+        border-left: 5px solid #2563eb;
+      }
+      .change-file {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+      }
+      .change-tag {
+        border-radius: 999px;
+        background: #dbeafe;
+        color: #1e40af;
+        padding: 0.15rem 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .change-card p,
+      .context-card p {
+        margin: 0.65rem 0 0;
+        color: #57534e;
+      }
+      .context-card {
+        padding: 0.9rem 1rem;
+      }
+      .context-card code,
+      .change-card code {
+        font:
+          0.9rem ui-monospace,
+          monospace;
+        color: #1d4ed8;
+        word-break: break-word;
+      }
+      header {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .badges {
+        display: flex;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+      }
+      .badge {
+        border-radius: 999px;
+        padding: 0.18rem 0.6rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        background: #e7e5e4;
+        color: #44403c;
+      }
+      .badge.confirmed {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .stats,
+      .columns {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .stat strong {
+        display: block;
+        font-size: 1.7rem;
+      }
+      .dependency code {
+        font:
+          0.9rem ui-monospace,
+          monospace;
+        color: #1d4ed8;
+        word-break: break-word;
+      }
+      ul {
+        margin: 0.4rem 0;
+        padding-left: 1.25rem;
+      }
+      .path-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 0.8rem;
+      }
+      .dependency {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(
+            150px,
+            1.5fr
+          );
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.7rem;
+        border: 1px solid #e7e5e4;
+        border-radius: 10px;
+        list-style: none;
+      }
+      .arrow {
+        font-size: 1.25rem;
+        color: #7c3aed;
+      }
+      .dependency-reason {
+        color: #57534e;
+      }
+      .seam-list {
+        margin: 0;
+      }
+      .seam-list li {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .help {
+        color: #57534e;
+        margin-top: 0.35rem;
+      }
+      .empty {
+        color: #78716c;
+      }
+      details {
+        margin-top: 1.5rem;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      pre {
+        overflow: auto;
+        background: #1c1917;
+        color: #f5f5f4;
+        border-radius: 10px;
+        padding: 1rem;
+      }
+      @media (max-width: 700px) {
+        .dependency {
+          grid-template-columns: 1fr;
+        }
+        .arrow {
+          transform: rotate(90deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Repository structure</h1>
+          <p>
+            <b>Feature:</b> repo-semantic-index<br /><b>Pattern:</b> Personal Pi
+            extension with a deterministic project-local index and
+            model-authored semantic summary records; reuse existing Pi tools and
+            standard Node APIs without adding a search dependency.
+          </p>
+        </div>
+        <div class="badges">
+          <span class="badge confirmed">confirmed</span
+          ><span class="badge">derived view</span>
+        </div>
+      </header>
+      <section class="stats">
+        <div class="panel stat"><strong>2</strong>Existing context</div>
+        <div class="panel stat"><strong>4</strong>Files to change</div>
+        <div class="panel stat"><strong>3</strong>Dependencies</div>
+        <div class="panel stat"><strong>5</strong>Public/test seams</div>
+      </section>
+      <section class="panel">
+        <h2>Confirmation</h2>
+        <p>Confirmed by user on 2026-09-10</p>
+      </section>
+      <section class="panel change-panel">
+        <h2>Files to change</h2>
+        <p>Proposed paths only. Each card states what is new and why.</p>
+        <div class="path-grid">
+          <article class="change-card">
+            <div class="change-file">
+              <code
+                >repo-semantic-index.ts</code
+              ><span class="change-tag">change</span>
+            </div>
+            <p><b>New:</b> personal repo-summary extension</p>
+            <p>
+              <b>Why:</b> Owns project scanning, content-hash freshness, compact
+              context retrieval, and model-authored summary persistence through
+              Pi tools.
+            </p>
+          </article>
+          <article class="change-card">
+            <div class="change-file">
+              <code
+                >repo-semantic-index.test.ts</code
+              ><span class="change-tag">change</span>
+            </div>
+            <p><b>New:</b> extension regression tests</p>
+            <p>
+              <b>Why:</b> Tests deterministic indexing, stale detection, folder
+              aggregation, safe persistence, and tool-facing output without
+              requiring a live model.
+            </p>
+          </article>
+          <article class="change-card">
+            <div class="change-file">
+              <code>repo-semantic-index.node-shims.d.ts</code
+              ><span class="change-tag">change</span>
+            </div>
+            <p><b>New:</b> minimal node: type surface</p>
+            <p>
+              <b>Why:</b> Keeps the extension free of a @types/node dependency
+              while still type-checking its node:crypto and node:fs usage.
+            </p>
+          </article>
+          <article class="change-card">
+            <div class="change-file">
+              <code>.pi/repo-summary/index.json</code
+              ><span class="change-tag">change</span>
+            </div>
+            <p><b>New:</b> project-local runtime state</p>
+            <p>
+              <b>Why:</b> Stores structural records, content hashes, semantic
+              file summaries, and folder reflections outside the source tree.
+            </p>
+          </article>
+        </div>
+      </section>
+      <details class="panel">
+        <summary>Existing context (2 inspected paths)</summary>
+        <p class="help">
+          Inspected files/folders used as evidence. They are not change
+          requests.
+        </p>
+        <div class="path-grid">
+          <article class="context-card">
+            <code>Pi extension API</code>
+            <p><b>Role:</b> extension surface</p>
+            <p>
+              <b>Evidence:</b> Extensions register tools, commands, and lifecycle
+              handlers through a narrow ExtensionAPI and export a default factory.
+            </p>
+          </article>
+          <article class="context-card">
+            <code>pi-lens, Cymbal, pi-zvec-grep</code>
+            <p><b>Role:</b> existing navigation and search</p>
+            <p>
+              <b>Evidence:</b> Provide structural navigation and semantic search,
+              but no durable per-file/folder semantic summary bound to content.
+            </p>
+          </article>
+        </div>
+      </details>
+      <section class="columns">
+        <div class="panel">
+          <h2>Dependencies</h2>
+          <ul>
+            <li class="dependency">
+              <code>repo-semantic-index.ts</code>
+              <span class="arrow" aria-hidden="true">→</span>
+              <code>Pi ExtensionAPI</code>
+              <span class="dependency-reason"
+                >Registers agent-facing summary/context tools and a
+                session-start guidance hook.</span
+              >
+            </li>
+            <li class="dependency">
+              <code>repo-semantic-index.ts</code>
+              <span class="arrow" aria-hidden="true">→</span>
+              <code>project filesystem and Git metadata</code>
+              <span class="dependency-reason"
+                >Discovers source files, computes content hashes, and limits
+                indexing to the current project.</span
+              >
+            </li>
+            <li class="dependency">
+              <code>repo-semantic-index.ts</code>
+              <span class="arrow" aria-hidden="true">→</span>
+              <code>.pi/repo-summary/index.json</code>
+              <span class="dependency-reason"
+                >Reads and atomically writes durable summary state while
+                preserving summaries whose content hash is unchanged.</span
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>Public seams</h2>
+          <ul class="seam-list">
+            <li>
+              repo_summary tool: refresh structure and retrieve stale or
+              task-relevant file/folder summaries
+            </li>
+            <li>
+              repo_summary_save tool: persist a model-authored summary only with
+              the current content hash
+            </li>
+            <li>
+              session_start guidance directing broad tasks through repo_summary
+            </li>
+          </ul>
+          <h2>Test seams</h2>
+          <ul class="seam-list">
+            <li>pure scan/hash/index merge functions</li>
+            <li>
+              registered tool handlers with a temporary project and fake
+              ExtensionAPI
+            </li>
+          </ul>
+        </div>
+      </section>
+      <details>
+        <summary>Canonical JSON (read-only view)</summary>
+        <pre>
+{
+  &quot;feature&quot;: &quot;repo-semantic-index&quot;,
+  &quot;status&quot;: &quot;confirmed&quot;,
+  &quot;pattern&quot;: &quot;Personal Pi extension with a deterministic project-local index and model-authored semantic summary records; reuse existing Pi tools and standard Node APIs without adding a search dependency.&quot;,
+  &quot;observed&quot;: [
+    {
+      &quot;path&quot;: &quot;Pi extension API&quot;,
+      &quot;role&quot;: &quot;extension surface&quot;,
+      &quot;evidence&quot;: &quot;Extensions register tools, commands, and lifecycle handlers through a narrow ExtensionAPI and export a default factory.&quot;
+    },
+    {
+      &quot;path&quot;: &quot;pi-lens, Cymbal, pi-zvec-grep&quot;,
+      &quot;role&quot;: &quot;existing navigation and search&quot;,
+      &quot;evidence&quot;: &quot;Provide structural navigation and semantic search, but no durable per-file/folder semantic summary bound to content.&quot;
+    }
+  ],
+  &quot;proposed&quot;: [
+    {
+      &quot;path&quot;: &quot;repo-semantic-index.ts&quot;,
+      &quot;role&quot;: &quot;repo-summary extension&quot;,
+      &quot;reason&quot;: &quot;Owns project scanning, content-hash freshness, compact context retrieval, and model-authored summary persistence through Pi tools.&quot;
+    },
+    {
+      &quot;path&quot;: &quot;repo-semantic-index.test.ts&quot;,
+      &quot;role&quot;: &quot;extension regression tests&quot;,
+      &quot;reason&quot;: &quot;Tests deterministic indexing, stale detection, folder aggregation, safe persistence, and tool-facing output without requiring a live model.&quot;
+    },
+    {
+      &quot;path&quot;: &quot;repo-semantic-index.node-shims.d.ts&quot;,
+      &quot;role&quot;: &quot;minimal node: type surface&quot;,
+      &quot;reason&quot;: &quot;Keeps the extension free of a @types/node dependency while still type-checking its node:crypto and node:fs usage.&quot;
+    },
+    {
+      &quot;path&quot;: &quot;.pi/repo-summary/index.json&quot;,
+      &quot;role&quot;: &quot;project-local runtime state&quot;,
+      &quot;reason&quot;: &quot;Stores structural records, content hashes, semantic file summaries, and folder reflections outside the source tree.&quot;
+    }
+  ],
+  &quot;dependencies&quot;: [
+    {
+      &quot;from&quot;: &quot;repo-semantic-index.ts&quot;,
+      &quot;to&quot;: &quot;Pi ExtensionAPI&quot;,
+      &quot;reason&quot;: &quot;Registers agent-facing summary/context tools and a session-start guidance hook.&quot;
+    },
+    {
+      &quot;from&quot;: &quot;repo-semantic-index.ts&quot;,
+      &quot;to&quot;: &quot;project filesystem and Git metadata&quot;,
+      &quot;reason&quot;: &quot;Discovers source files, computes content hashes, and limits indexing to the current project.&quot;
+    },
+    {
+      &quot;from&quot;: &quot;repo-semantic-index.ts&quot;,
+      &quot;to&quot;: &quot;.pi/repo-summary/index.json&quot;,
+      &quot;reason&quot;: &quot;Reads and atomically writes durable summary state while preserving summaries whose content hash is unchanged.&quot;
+    }
+  ],
+  &quot;seams&quot;: {
+    &quot;public&quot;: [
+      &quot;repo_summary tool: refresh structure and retrieve stale or task-relevant file/folder summaries&quot;,
+      &quot;repo_summary_save tool: persist a model-authored summary only with the current content hash&quot;,
+      &quot;session_start guidance directing broad tasks through repo_summary&quot;
+    ],
+    &quot;test&quot;: [
+      &quot;pure scan/hash/index merge functions&quot;,
+      &quot;registered tool handlers with a temporary project and fake ExtensionAPI&quot;
+    ]
+  },
+  &quot;confirmation&quot;: {
+    &quot;status&quot;: &quot;confirmed&quot;,
+    &quot;confirmedBy&quot;: &quot;user&quot;,
+    &quot;confirmedAt&quot;: &quot;2026-09-10&quot;
+  }
+}
+      </pre>
+      </details>
+    </main>
+  </body>
+</html>
